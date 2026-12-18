@@ -13,10 +13,12 @@ import powershell from "../assets/icons/app/powershell.svg"
 import terminal from "../assets/icons/app/terminal.png"
 import textmate from "../assets/icons/app/textmate.png"
 import vscode from "../assets/icons/app/vscode.svg"
+import warp from "../assets/icons/app/warp.png"
 import xcode from "../assets/icons/app/xcode.png"
 import zed from "../assets/icons/app/zed.svg"
 import zedDark from "../assets/icons/app/zed-dark.svg"
 import sublimetext from "../assets/icons/app/sublimetext.svg"
+import windowsTerminal from "../assets/icons/app/windows-terminal.svg"
 
 const icons = {
   vscode,
@@ -27,12 +29,14 @@ const icons = {
   terminal,
   iterm2,
   ghostty,
+  warp,
   xcode,
   "android-studio": androidStudio,
   antigravity,
   textmate,
   powershell,
   "sublime-text": sublimetext,
+  "windows-terminal": windowsTerminal,
 } satisfies Record<IconName, string>
 
 const themed: Partial<Record<IconName, { light: string; dark: string }>> = {
@@ -43,8 +47,10 @@ const themed: Partial<Record<IconName, { light: string; dark: string }>> = {
 }
 
 const scheme = () => {
-  if (typeof document !== "object") return "light" as const
+  if (!("document" in globalThis)) return "light" as const
+
   if (document.documentElement.dataset.colorScheme === "dark") return "dark" as const
+
   return "light" as const
 }
 
@@ -75,7 +81,7 @@ export const AppIcon: Component<AppIconProps> = (props) => {
       alt={local.alt ?? ""}
       draggable={local.draggable ?? false}
       classList={{
-        ...(local.classList ?? {}),
+        ...local.classList,
         [local.class ?? ""]: !!local.class,
       }}
     />

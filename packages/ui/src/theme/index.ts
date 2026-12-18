@@ -1,5 +1,6 @@
 export type {
   DesktopTheme,
+  ThemePaletteColors,
   ThemeSeedColors,
   ThemeVariant,
   HexColor,
@@ -7,6 +8,8 @@ export type {
   ResolvedTheme,
   ColorValue,
   CssVarRef,
+  V2ColorValue,
+  ResolvedV2Theme,
 } from "./types"
 
 export {
@@ -18,30 +21,17 @@ export {
   oklchToRgb,
   generateScale,
   generateNeutralScale,
-  generateAlphaScale,
+  fitOklch,
+  blend,
   mixColors,
-  lighten,
-  darken,
+  shift,
   withAlpha,
 } from "./color"
 
-export { resolveThemeVariant, resolveTheme, themeToCss } from "./resolve"
-export { applyTheme, loadThemeFromUrl, getActiveTheme, removeTheme, setColorScheme } from "./loader"
-export { ThemeProvider, useTheme, type ColorScheme } from "./context"
+export { resolveThemeVariant, themeToCss } from "./resolve"
 
-export {
-  DEFAULT_THEMES,
-  oc1Theme,
-  oc2Theme,
-  tokyonightTheme,
-  draculaTheme,
-  monokaiTheme,
-  solarizedTheme,
-  nordTheme,
-  catppuccinTheme,
-  ayuTheme,
-  oneDarkProTheme,
-  shadesOfPurpleTheme,
-  nightowlTheme,
-  vesperTheme,
-} from "./default-themes"
+export { resolveThemeVariantV2, resolveThemeV2, themeV2ToCss, generateV2Primitives } from "./v2/resolve"
+
+export { BUNDLED_THEME_SWATCHES, getBundledThemeSwatch, resolveThemeSwatch, type ThemeSwatchColors } from "./swatch"
+
+export { ThemeProvider, useTheme, type ColorScheme } from "./context"
